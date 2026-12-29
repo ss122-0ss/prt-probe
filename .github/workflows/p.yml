@@ -1,0 +1,14 @@
+name: p
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: |
+          echo "EV=${{ github.event_name }} HEAD=$(git rev-parse --short HEAD)"
+          echo "POC-VERIFIED"
